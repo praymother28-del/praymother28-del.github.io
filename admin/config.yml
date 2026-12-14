@@ -1,0 +1,60 @@
+# Decap CMS 설정 샘플
+# 실제 운영 전에 아래 플레이스홀더를 실제 GitHub 저장소와 OAuth 주소로 교체하세요.
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_CHURCH_REPOSITORY # 예: example/church-website
+  branch: main
+  # GitHub Pages 자체에는 OAuth 비밀키를 안전하게 보관할 서버가 없습니다.
+  # Decap CMS GitHub 로그인을 쓰려면 별도 OAuth 프록시/서버리스 함수가 필요합니다.
+  base_url: https://YOUR_OAUTH_PROXY_DOMAIN
+  auth_endpoint: auth
+
+# 로컬에서 Decap CMS를 시험할 때만 사용합니다.
+# 운영 배포 전에는 local_backend를 제거하거나 false로 바꾸세요.
+local_backend: false
+
+media_folder: "assets/images"
+public_folder: "/assets/images"
+
+collections:
+  - name: "site_data"
+    label: "홈페이지 데이터"
+    files:
+      - name: "sermons"
+        label: "설교 목록"
+        file: "data/sermons.json"
+        fields:
+          - label: "설교"
+            name: "sermons"
+            widget: "list"
+            fields:
+              - { label: "제목", name: "title", widget: "string" }
+              - { label: "성경 본문", name: "scripture", widget: "string" }
+              - { label: "날짜", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - label: "분류"
+                name: "category"
+                widget: "select"
+                options: ["주일예배", "수요예배", "어린이예배", "주일오후성경공부"]
+              - { label: "유튜브 링크", name: "youtube", widget: "string", required: false }
+
+      - name: "news"
+        label: "공지 목록"
+        file: "data/news.json"
+        fields:
+          - label: "공지"
+            name: "news"
+            widget: "list"
+            fields:
+              - { label: "제목", name: "title", widget: "string" }
+              - { label: "날짜", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+
+      - name: "gallery"
+        label: "사진 앨범"
+        file: "data/gallery.json"
+        fields:
+          - label: "앨범"
+            name: "gallery"
+            widget: "list"
+            fields:
+              - { label: "앨범 제목", name: "title", widget: "string" }
+              - { label: "대표 사진", name: "image", widget: "image", required: false }
