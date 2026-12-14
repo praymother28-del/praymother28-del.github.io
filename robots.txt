@@ -1,0 +1,6 @@
+# 도메인 확정 후 YOUR-CHURCH-DOMAIN.example 를 실제 도메인으로 교체하세요.
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://praymother28-del.github.io/sitemap.xml
