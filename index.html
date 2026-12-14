@@ -136,7 +136,8 @@ section{padding:72px 0;position:relative}
 .latest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:860px}
 .latest-card{border-radius:var(--radius);overflow:hidden;background:var(--navy);color:#fff;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
 .latest-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.latest-thumb{height:132px;position:relative;display:grid;place-items:center;font-size:2.2rem;color:var(--gold2);background:radial-gradient(300px 180px at 85% 0%,rgba(201,164,92,.5),transparent 60%),linear-gradient(145deg,#132c4a,#0b1d33)}
+.latest-thumb{aspect-ratio:16/9;height:auto;position:relative;display:grid;place-items:center;font-size:2.2rem;color:var(--gold2);background:radial-gradient(300px 180px at 85% 0%,rgba(201,164,92,.5),transparent 60%),linear-gradient(145deg,#132c4a,#0b1d33);overflow:hidden}
+.latest-thumb img,.thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .latest-card:nth-child(2) .latest-thumb{background:radial-gradient(300px 180px at 15% 0%,rgba(120,170,230,.45),transparent 60%),linear-gradient(145deg,#173a5e,#0b1d33)}
 .latest-thumb::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;border:18px solid rgba(255,255,255,.10);right:-45px;top:-55px}
 .latest-body{padding:20px;flex:1;display:flex;flex-direction:column}
@@ -180,7 +181,8 @@ tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--soft)}
 .search{margin-left:auto;min-width:min(300px,100%);border:1.5px solid #c4cfdd;border-radius:999px;padding:10px 18px;font-size:.94rem;background:#fff}
 .search:focus{outline:2px solid #ead9ae;border-color:var(--gold)}
 .sermon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.thumb{height:132px;border-radius:12px;display:grid;place-items:center;color:var(--gold2);font-size:2.2rem;margin:-4px -4px 14px;position:relative;overflow:hidden;background:radial-gradient(320px 190px at 85% 0%,rgba(201,164,92,.5),transparent 60%),linear-gradient(145deg,#132c4a,#0b1d33)}
+.thumb{aspect-ratio:16/9;height:auto;border-radius:12px;display:grid;place-items:center;color:var(--gold2);font-size:2.2rem;margin:-4px -4px 14px;position:relative;overflow:hidden;background:radial-gradient(320px 190px at 85% 0%,rgba(201,164,92,.5),transparent 60%),linear-gradient(145deg,#132c4a,#0b1d33)}
+.thumb.has-img::after,.thumb.has-img::before{display:none}
 .sermon-grid .card:nth-child(3n+2) .thumb{background:radial-gradient(320px 190px at 15% 0%,rgba(120,170,230,.45),transparent 60%),linear-gradient(145deg,#173a5e,#0b1d33)}
 .sermon-grid .card:nth-child(3n) .thumb{background:radial-gradient(320px 190px at 85% 100%,rgba(201,164,92,.45),transparent 60%),linear-gradient(145deg,#24344d,#101c2c)}
 .thumb::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:20px solid rgba(255,255,255,.10);right:-50px;top:-60px}
@@ -304,7 +306,7 @@ footer .muted{color:#9fb2c9;font-size:.92rem}footer a:hover{color:var(--gold2)}
  .person{grid-template-columns:84px 1fr;gap:14px;padding:16px}
  .avatar{height:96px;font-size:2.2rem;border-radius:12px}
  .person h3{font-size:1.12rem;margin:5px 0 2px}
- .latest-thumb,.thumb{height:106px;font-size:1.9rem}
+ .latest-thumb,.thumb{aspect-ratio:16/9;height:auto;font-size:1.9rem}
  .news-banner-wrap img{height:120px}
  .illus-banner img{max-height:175px}
  .map-frame{height:250px}
@@ -424,7 +426,7 @@ footer .muted{color:#9fb2c9;font-size:.92rem}footer a:hover{color:var(--gold2)}
 <section id="sermons"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">SERMONS</div><h2>설교 말씀</h2></div><p>분류와 검색으로 지난 설교를 찾을 수 있습니다. 새 설교가 등록되면 이 목록에 반영됩니다.</p></div>
 <div class="toolbar" id="filters">
-<button class="chip active" data-filter="전체">전체</button><button class="chip" data-filter="주일예배">주일예배</button><button class="chip" data-filter="수요예배">수요예배</button><button class="chip" data-filter="어린이예배">어린이예배</button><button class="chip" data-filter="주일오후성경공부">주일오후성경공부</button>
+<button class="chip active" data-filter="전체">전체</button><button class="chip" data-filter="주일예배">주일예배</button><button class="chip" data-filter="수요예배">수요예배</button>
 <input class="search" id="search" type="search" placeholder="설교 제목·본문 검색" aria-label="설교 검색">
 </div>
 <div class="sermon-grid" id="sermonGrid"></div>
@@ -452,8 +454,7 @@ footer .muted{color:#9fb2c9;font-size:.92rem}footer a:hover{color:var(--gold2)}
 <p class="muted">2026년 12월 13일 주보 암송구절</p></article>
 
 <article class="card"><div class="eyebrow">묵상</div><h3>주님은 나의 최고봉 · 위대한 성찰</h3>
-<p class="muted">이번 주 묵상 글의 본문은 <b>여호수아 24장 19절</b>입니다. 하나님 외에 다른 것을 의지하고 있지 않은지 스스로를 성찰하는 내용입니다.</p>
-<p class="muted">전문은 저작권 확인 후 등록하겠습니다.</p></article>
+<p class="muted">이번 주 묵상 본문은 <b>여호수아 24장 19절</b>입니다. 오직 하나님 한 분만을 온전히 바라보며, 하나님 외에 다른 것을 의지하지 않는 참된 믿음의 삶을 결단합니다.</p></article>
 </div>
 
 <article class="card" style="margin-top:18px"><h3>12월 예배위원 안내</h3>
@@ -505,9 +506,8 @@ footer .muted{color:#9fb2c9;font-size:.92rem}footer a:hover{color:var(--gold2)}
 
 <script>
 const seedSermons=[
- {id:'2026-12-13-sunday',title:'고난에 대처하는 방법',scripture:'빌립보서 1:12-21',date:'2026-12-13',category:'주일예배',youtube:''},
- {id:'2026-12-13-wednesday',title:'예수님의 비유',scripture:'본문 미표기',date:'2026-12-13 주보 안내',category:'수요예배',youtube:''},
- {id:'2026-12-13-bible-study',title:'창세기 강해',scripture:'창세기',date:'2026-12-13 주보 안내',category:'주일오후성경공부',youtube:''}
+ {id:'2026-12-06-sunday',title:'바울의 기도',scripture:'빌립보서 1:9-11',date:'2026-12-06',category:'주일예배',youtube:'',audio:'assets/audio/2026-12-06-sunday.mp3',thumbnail:'assets/images/sermon-2026-12-06.jpg'},
+ {id:'2026-12-02-wednesday',title:'2026-12-02 수요예배',scripture:'마태복음 13:44-50',date:'2026-12-02',category:'수요예배',youtube:'',audio:'assets/audio/2026-12-02-wednesday.mp3',thumbnail:'assets/images/sermon-2026-12-02.jpg'}
 ];
 const seedNews=[
  {id:'2026-12-13-news-1',title:'오늘도 교회에 나오신 교우님들을 주님의 이름으로 환영하고 축복합니다.',date:'2026-12-13'},
@@ -533,8 +533,9 @@ function renderSermons(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const list=sermons.filter(s=>(filter==='전체'||s.category===filter)&&(!q||`${s.title} ${s.scripture} ${s.summary||''}`.toLowerCase().includes(q)));
  document.getElementById('sermonGrid').innerHTML=list.length?list.map((s,idx)=>{
-  const yt=safeUrl(s.youtube), au=safeUrl(s.audio), sum=String(s.summary||'').trim();
-  return `<article class="card"><div class="thumb">▶</div><div class="tag">${esc(s.category)}</div><h3>${esc(s.title)}</h3><p class="muted">${esc(s.scripture)}<br>${esc(s.date)}</p>${au?`<audio class="sermon-audio" controls preload="none" src="${esc(au)}"></audio>`:''}${yt?`<a class="btn" style="margin-top:10px" href="${esc(yt)}" target="_blank" rel="noopener">유튜브에서 보기</a>`:(!au?'<span class="placeholder">설교 준비 중</span>':'')}${sum?`<div><button type="button" class="sermon-summary-btn" onclick="const b=this.nextElementSibling;b.classList.toggle('open');this.textContent=b.classList.contains('open')?'설교 요약 접기 ▴':'설교 요약 보기 ▾'">설교 요약 보기 ▾</button><div class="sermon-summary">${esc(sum)}</div></div>`:''}</article>`;
+  const yt=safeUrl(s.youtube), au=safeUrl(s.audio), th=safeUrl(s.thumbnail), sum=String(s.summary||'').trim();
+  const thumbHtml=th?`<div class="thumb has-img"><img src="${esc(th)}" alt="${esc(s.title)}" loading="lazy"></div>`:`<div class="thumb">▶</div>`;
+  return `<article class="card">${thumbHtml}<div class="tag">${esc(s.category)}</div><h3>${esc(s.title)}</h3><p class="muted">${esc(s.scripture)}<br>${esc(s.date)}</p>${au?`<audio class="sermon-audio" controls preload="none" src="${esc(au)}"></audio>`:''}${yt?`<a class="btn" style="margin-top:10px" href="${esc(yt)}" target="_blank" rel="noopener">유튜브에서 보기</a>`:(!au?'<span class="placeholder">설교 준비 중</span>':'')}${sum?`<div><button type="button" class="sermon-summary-btn" onclick="const b=this.nextElementSibling;b.classList.toggle('open');this.textContent=b.classList.contains('open')?'설교 요약 접기 ▴':'설교 요약 보기 ▾'">설교 요약 보기 ▾</button><div class="sermon-summary">${esc(sum)}</div></div>`:''}</article>`;
  }).join(''):'<div class="empty">검색 결과가 없습니다.</div>';
 }
 function renderNews(){
@@ -572,8 +573,9 @@ function renderLatest(){
  document.getElementById('latestGrid').innerHTML=cats.map(([cat,label])=>{
   const s=sermons.find(x=>x.category===cat);
   if(!s)return `<article class="latest-card"><div class="latest-thumb">✝</div><div class="latest-body"><span class="tag">${label}</span><h3>설교 등록 예정</h3><p>새 설교가 등록되면 이곳에 표시됩니다.</p><a class="btn secondary" href="#worship" style="color:#fff;border-color:rgba(255,255,255,.45)">예배안내 보기</a></div></article>`;
-  const yt=safeUrl(s.youtube), au=safeUrl(s.audio);
-  return `<article class="latest-card"><div class="latest-thumb">▶</div><div class="latest-body"><span class="tag">${esc(label)}</span><h3>${esc(s.title)}</h3><p>${esc(s.scripture)}<br>${esc(s.date)}</p>${au?`<audio class="sermon-audio" controls preload="none" src="${esc(au)}"></audio>`:''}${yt?`<a class="btn" style="margin-top:10px" href="${esc(yt)}" target="_blank" rel="noopener">말씀 듣기</a>`:(!au?'<span class="placeholder">설교 준비 중</span>':'')}</div></article>`;
+  const yt=safeUrl(s.youtube), au=safeUrl(s.audio), th=safeUrl(s.thumbnail);
+  const thumbHtml=th?`<div class="latest-thumb"><img src="${esc(th)}" alt="${esc(s.title)}" loading="lazy"></div>`:`<div class="latest-thumb">▶</div>`;
+  return `<article class="latest-card">${thumbHtml}<div class="latest-body"><span class="tag">${esc(label)}</span><h3>${esc(s.title)}</h3><p>${esc(s.scripture)}<br>${esc(s.date)}</p>${au?`<audio class="sermon-audio" controls preload="none" src="${esc(au)}"></audio>`:''}${yt?`<a class="btn" style="margin-top:10px" href="${esc(yt)}" target="_blank" rel="noopener">말씀 듣기</a>`:(!au?'<span class="placeholder">설교 준비 중</span>':'')}</div></article>`;
  }).join('');
 }
 
