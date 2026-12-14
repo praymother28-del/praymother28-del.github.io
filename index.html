@@ -185,6 +185,11 @@ tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--soft)}
 .sermon-grid .card:nth-child(3n) .thumb{background:radial-gradient(320px 190px at 85% 100%,rgba(201,164,92,.45),transparent 60%),linear-gradient(145deg,#24344d,#101c2c)}
 .thumb::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:20px solid rgba(255,255,255,.10);right:-50px;top:-60px}
 .tag{display:inline-block;background:#fbf3df;color:#8a6c34;font-weight:800;font-size:.78rem;padding:3px 11px;border-radius:999px}
+.sermon-audio{width:100%;height:38px;margin-top:10px;border-radius:999px}
+.sermon-summary-btn{margin-top:10px;background:var(--soft);color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.sermon-summary-btn:hover{background:#e9eef5}
+.sermon-summary{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:.88rem;line-height:1.58;color:var(--ink);white-space:pre-line}
+.sermon-summary.open{display:block}
 .empty{grid-column:1/-1;text-align:center;padding:36px;color:var(--muted);background:#fff;border:1.5px dashed #c4cfdd;border-radius:18px}
 
 /* Gallery */
@@ -526,8 +531,11 @@ function newsBadge(t){
 }
 function renderSermons(){
  const q=document.getElementById('search').value.trim().toLowerCase();
- const list=sermons.filter(s=>(filter==='전체'||s.category===filter)&&(!q||`${s.title} ${s.scripture}`.toLowerCase().includes(q)));
- document.getElementById('sermonGrid').innerHTML=list.length?list.map(s=>`<article class="card"><div class="thumb">▶</div><div class="tag">${esc(s.category)}</div><h3>${esc(s.title)}</h3><p class="muted">${esc(s.scripture)}<br>${esc(s.date)}</p>${safeUrl(s.youtube)?`<a class="btn" href="${esc(safeUrl(s.youtube))}" target="_blank" rel="noopener">유튜브에서 보기</a>`:'<span class="placeholder">영상 링크 입력 예정</span>'}</article>`).join(''):'<div class="empty">검색 결과가 없습니다.</div>';
+ const list=sermons.filter(s=>(filter==='전체'||s.category===filter)&&(!q||`${s.title} ${s.scripture} ${s.summary||''}`.toLowerCase().includes(q)));
+ document.getElementById('sermonGrid').innerHTML=list.length?list.map((s,idx)=>{
+  const yt=safeUrl(s.youtube), au=safeUrl(s.audio), sum=String(s.summary||'').trim();
+  return `<article class="card"><div class="thumb">▶</div><div class="tag">${esc(s.category)}</div><h3>${esc(s.title)}</h3><p class="muted">${esc(s.scripture)}<br>${esc(s.date)}</p>${au?`<audio class="sermon-audio" controls preload="none" src="${esc(au)}"></audio>`:''}${yt?`<a class="btn" style="margin-top:10px" href="${esc(yt)}" target="_blank" rel="noopener">유튜브에서 보기</a>`:(!au?'<span class="placeholder">설교 준비 중</span>':'')}${sum?`<div><button type="button" class="sermon-summary-btn" onclick="const b=this.nextElementSibling;b.classList.toggle('open');this.textContent=b.classList.contains('open')?'설교 요약 접기 ▴':'설교 요약 보기 ▾'">설교 요약 보기 ▾</button><div class="sermon-summary">${esc(sum)}</div></div>`:''}</article>`;
+ }).join(''):'<div class="empty">검색 결과가 없습니다.</div>';
 }
 function renderNews(){
  const el=document.getElementById('newsList');
@@ -564,7 +572,8 @@ function renderLatest(){
  document.getElementById('latestGrid').innerHTML=cats.map(([cat,label])=>{
   const s=sermons.find(x=>x.category===cat);
   if(!s)return `<article class="latest-card"><div class="latest-thumb">✝</div><div class="latest-body"><span class="tag">${label}</span><h3>설교 등록 예정</h3><p>새 설교가 등록되면 이곳에 표시됩니다.</p><a class="btn secondary" href="#worship" style="color:#fff;border-color:rgba(255,255,255,.45)">예배안내 보기</a></div></article>`;
-  return `<article class="latest-card"><div class="latest-thumb">▶</div><div class="latest-body"><span class="tag">${esc(label)}</span><h3>${esc(s.title)}</h3><p>${esc(s.scripture)}<br>${esc(s.date)}</p>${safeUrl(s.youtube)?`<a class="btn" href="${esc(safeUrl(s.youtube))}" target="_blank" rel="noopener">말씀 듣기</a>`:'<span class="placeholder">영상 링크 입력 예정</span>'}</div></article>`;
+  const yt=safeUrl(s.youtube), au=safeUrl(s.audio);
+  return `<article class="latest-card"><div class="latest-thumb">▶</div><div class="latest-body"><span class="tag">${esc(label)}</span><h3>${esc(s.title)}</h3><p>${esc(s.scripture)}<br>${esc(s.date)}</p>${au?`<audio class="sermon-audio" controls preload="none" src="${esc(au)}"></audio>`:''}${yt?`<a class="btn" style="margin-top:10px" href="${esc(yt)}" target="_blank" rel="noopener">말씀 듣기</a>`:(!au?'<span class="placeholder">설교 준비 중</span>':'')}</div></article>`;
  }).join('');
 }
 
